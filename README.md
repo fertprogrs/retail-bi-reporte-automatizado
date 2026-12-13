@@ -2,7 +2,7 @@
 
 Pipeline en Python (pandas) que limpia datos de ventas, calcula KPIs de tienda y genera alertas de inventario, exportando todo a un reporte en Excel. Proyecto personal de práctica para BI aplicado a retail.
 
-## Importante: los datos son sintéticos (los genera `01_generar_datos.py`) e incluyen errores a propósito (duplicados, nulos, negativos, tiendas escritas distinto) para practicar la limpieza. Los resultados sirven para mostrar el método, no para sacar conclusiones de un negocio real.
+**Importante**: los datos son sintéticos (los genera `01_generar_datos.py`) e incluyen errores a propósito (duplicados, nulos, negativos, tiendas escritas distinto) para practicar la limpieza. Los resultados sirven para mostrar el método, no para sacar conclusiones de un negocio real.
 
 ## Qué hace
 1. Limpieza: estandariza nombres de tienda, elimina duplicados, nulos y cantidades negativas. Registra cuántas filas se eliminaron.
