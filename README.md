@@ -2,7 +2,7 @@
 
 Pipeline en Python (pandas) que limpia datos de ventas, calcula KPIs de tienda y genera alertas de inventario, exportando todo a un reporte en Excel. Proyecto personal de práctica para BI aplicado a retail.
 
-#Importante: los datos son sintéticos (los genera `01_generar_datos.py`) e incluyen errores a propósito (duplicados, nulos, negativos, tiendas escritas distinto) para practicar la limpieza. Los resultados sirven para mostrar el método, no para sacar conclusiones de un negocio real.
+# Importante: los datos son sintéticos (los genera `01_generar_datos.py`) e incluyen errores a propósito (duplicados, nulos, negativos, tiendas escritas distinto) para practicar la limpieza. Los resultados sirven para mostrar el método, no para sacar conclusiones de un negocio real.
 
 ## Qué hace
 1. Limpieza: estandariza nombres de tienda, elimina duplicados, nulos y cantidades negativas. Registra cuántas filas se eliminaron.
@@ -25,18 +25,11 @@ El reporte queda en `output/reporte_tiendas.xlsx`.
 - Con umbral de 45 días hay 15 SKU en sobrestock, 8 en quiebre y 18 con stock bajo.
 
 ## Decisiones de diseño
-- Umbrales configurables (DIAS_SOBRESTOCK, VENTANA_DIAS, MES_INICIO, MES_FIN) arriba del script. Probé 60 y 45 días; al bajar a 45 días aumenta el conteo de alertas porque se vuelve más estricto el control de inventario inmovilizado.
-- El stock bajo exige stock > 0 para no mezclarlo con quiebres: son problemas distintos (reposición preventiva dentro de una ventana de 7 días vs. reposición de emergencia por venta perdida).
+- Umbrales configurables (`DIAS_SOBRESTOCK`, `DIAS_STOCK_BAJO`, `VENTANA_DIAS`, `MES_INICIO`, `MES_FIN`) arriba del script. Probé 60 y 45 días; al bajar a 45 días aumenta el conteo de alertas porque se vuelve más estricto el control de inventario inmovilizado.
+- El stock bajo exige `stock > 0` para no mezclarlo con quiebres: son problemas distintos (reposición preventiva dentro de una ventana de 7 días vs. reposición de emergencia por venta perdida).
+- Ordenamiento diferenciado en alertas: quiebres primero, `STOCK BAJO` de menor a mayor cobertura (los de menos días son más urgentes) y `SOBRESTOCK` de mayor a menor cobertura.
 - Días de inventario = stock ÷ venta diaria promedio de los últimos 30 días.
 
-Decisiones de diseño
-Umbrales configurables (DIAS_SOBRESTOCK, DIAS_STOCK_BAJO, VENTANA_DIAS, MES_INICIO, MES_FIN) arriba del script. Probé 60 y 45 días; al bajar a 45 días aumenta el conteo de alertas porque se vuelve más estricto el control de inventario inmovilizado.
-
-El stock bajo exige stock > 0 para no mezclarlo con quiebres: son problemas distintos (reposición preventiva dentro de una ventana de 7 días vs. reposición de emergencia por venta perdida).
-
-Ordenamiento diferenciado en alertas: quiebres primero, STOCK BAJO de menor a mayor cobertura (los de menos días son más urgentes) y SOBRESTOCK de mayor a menor cobertura.
-
-Días de inventario = stock ÷ venta diaria promedio de los últimos 30 días.
 
 ## Limitaciones
 - Datos sintéticos; inventario simulado.
